@@ -1,0 +1,16 @@
+{% if json_output %}
+{% set tunnel_list = json_output.get("sonic-vxlan:VXLAN_TUNNEL_LIST", []) %}
+{% if tunnel_list %}
+{{'Name'.ljust(16)}} {{'Source IP'.ljust(40)}} {{'Destination IP'.ljust(40)}} {{'TTL Mode'}}
+{{'----------------'.ljust(16)}} {{'----------------------------------------'.ljust(40)}} {{'----------------------------------------'.ljust(40)}} {{'----------'}}
+{% for tunnel in tunnel_list %}
+{% set t_name = tunnel.get("name", "") %}
+{% set t_src = tunnel.get("src_ip", "-") %}
+{% set t_dst = tunnel.get("dst_ip", "-") %}
+{% set t_ttl = tunnel.get("ttl_mode", "-") %}
+{{t_name.ljust(16)}} {{t_src.ljust(40)}} {{t_dst.ljust(40)}} {{t_ttl}}
+{% endfor %}
+{% else %}
+No VXLAN tunnel configured.
+{% endif %}
+{% endif %}

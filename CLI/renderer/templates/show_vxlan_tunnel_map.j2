@@ -1,0 +1,16 @@
+{% if json_output %}
+{% set map_list = json_output.get("sonic-vxlan:VXLAN_TUNNEL_MAP_LIST", []) %}
+{% if map_list %}
+{{'Tunnel'.ljust(16)}} {{'Map Name'.ljust(24)}} {{'VLAN'.ljust(12)}} {{'VNI'}}
+{{'----------------'.ljust(16)}} {{'------------------------'.ljust(24)}} {{'------------'.ljust(12)}} {{'----------'}}
+{% for entry in map_list %}
+{% set m_name = entry.get("name", "") %}
+{% set m_mapname = entry.get("mapname", "") %}
+{% set m_vlan = entry.get("vlan", "-") %}
+{% set m_vni = entry.get("vni", "-") %}
+{{m_name.ljust(16)}} {{m_mapname.ljust(24)}} {{m_vlan.ljust(12)}} {{m_vni}}
+{% endfor %}
+{% else %}
+No VXLAN tunnel-map configured.
+{% endif %}
+{% endif %}

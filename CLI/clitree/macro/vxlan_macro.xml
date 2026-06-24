@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Copyright 2019 Dell, Inc.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-->
+
+<CLISH_MODULE
+    xmlns="http://www.dellemc.com/sonic/XMLSchema"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:xi="http://www.w3.org/2001/XInclude"
+    xsi:schemaLocation="http://www.dellemc.com/sonic/XMLSchema
+                        http://www.dellemc.com/sonic/XMLSchema/clish.xsd"
+    >
+<!-- VXLAN macro definitions -->
+
+<!-- VXLAN tunnel map parameters: tunnel-name mapname vlan vni -->
+<MACRODEF name="VXLAN-TUNNEL-MAP-OPTIONS">
+    <PARAM name="map-name" help="VXLAN tunnel name" ptype="STRING_63"/>
+    <PARAM name="map-mapname" help="VXLAN tunnel map name" ptype="STRING_63"/>
+    <PARAM name="map-vlan" help="VLAN ID (Vlan&lt;1-4094&gt;)" ptype="STRING_63"/>
+    <PARAM name="map-vni" help="VXLAN Network Identifier" ptype="RANGE_1_16777215"/>
+</MACRODEF>
+
+<!-- VXLAN EVPN NVO parameters: nvo-name source-vtep -->
+<MACRODEF name="VXLAN-EVPN-NVO-OPTIONS">
+    <PARAM name="nvo-name" help="EVPN NVO instance name" ptype="STRING_63"/>
+    <PARAM name="nvo-source-vtep" help="Source VTEP tunnel name" ptype="STRING_63"/>
+</MACRODEF>
+
+<!-- VXLAN tunnel attribute options (for sub-mode) -->
+<MACRODEF name="VXLAN-TUNNEL-ATTR-OPTIONS">
+    <PARAM name="tunnel-attr" help="" ptype="SUBCOMMAND" mode="switch">
+        <PARAM name="source-ip" help="Source IP address" ptype="SUBCOMMAND" mode="subcommand">
+            <PARAM name="src-ip" help="Source VTEP IP address" ptype="IPV4V6_ADDR"/>
+        </PARAM>
+        <PARAM name="destination-ip" help="Destination IP address" ptype="SUBCOMMAND" mode="subcommand">
+            <PARAM name="dst-ip" help="Destination VTEP IP address" ptype="IPV4V6_ADDR"/>
+        </PARAM>
+        <PARAM name="ttl-mode" help="Decap TTL mode" ptype="SUBCOMMAND" mode="subcommand">
+            <PARAM name="ttl-mode-val" help="TTL mode (uniform or pipe)" ptype="VXLAN_TTL_MODE"/>
+        </PARAM>
+    </PARAM>
+</MACRODEF>
+
+</CLISH_MODULE>

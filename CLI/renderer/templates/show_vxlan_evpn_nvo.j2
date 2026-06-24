@@ -1,0 +1,14 @@
+{% if json_output %}
+{% set nvo_list = json_output.get("sonic-vxlan:VXLAN_EVPN_NVO_LIST", []) %}
+{% if nvo_list %}
+{{'Name'.ljust(20)}} {{'Source VTEP'}}
+{{'--------------------'.ljust(20)}} {{'----------'}}
+{% for nvo in nvo_list %}
+{% set n_name = nvo.get("name", "") %}
+{% set n_vtep = nvo.get("source_vtep", "-") %}
+{{n_name.ljust(20)}} {{n_vtep}}
+{% endfor %}
+{% else %}
+No VXLAN EVPN NVO configured.
+{% endif %}
+{% endif %}

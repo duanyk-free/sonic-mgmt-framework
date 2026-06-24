@@ -1,0 +1,43 @@
+{# show running-config vxlan
+   Renders the whole sonic-vxlan container as a flat list of CLI
+   configuration commands that reproduce the current VXLAN setup.
+   The input (json_output) is the full sonic-vxlan subtree, e.g.
+   {"sonic-vxlan:sonic-vxlan": {"VXLAN_TUNNEL": {...}, ...}}
+#}
+{% if json_output %}
+{% set root = json_output.get("sonic-vxlan:sonic-vxlan", json_output) %}
+
+{% set tunnels     = root.get("VXLAN_TUNNEL",     {}).get("VXLAN_TUNNEL_LIST",     []) %}
+{% set tunnel_maps = root.get("VXLAN_TUNNEL_MAP", {}).get("VXLAN_TUNNEL_MAP_LIST", []) %}
+{% set nvo_list    = root.get("VXLAN_EVPN_NVO",   {}).get("VXLAN_EVPN_NVO_LIST",   []) %}
+
+{# ---- VXLAN tunnel entries (with their attributes indented) ---- #}
+{% for tunnel in tunnels %}
+{% set tname = tunnel.get("name", "") %}
+vxlan tunnel {{ tname }}
+{% if tunnel.get("src_ip") %}
+ source-ip {{ tunnel["src_ip"] }}
+{% endif %}
+{% if tunnel.get("dst_ip") %}
+ destination-ip {{ tunnel["dst_ip"] }}
+{% endif %}
+{% if tunnel.get("ttl_mode") %}
+ ttl-mode {{ tunnel["ttl_mode"] }}
+{% endif %}
+exit
+{% endfor %}
+
+{# ---- VXLAN tunnel-map entries (flat) ---- #}
+{% for entry in tunnel_maps %}
+vxlan tunnel-map {{ entry.get("name", "") }} {{ entry.get("mapname", "") }} {{ entry.get("vlan", "") }} {{ entry.get("vni", "") }}
+{% endfor %}
+
+{# ---- VXLAN EVPN NVO entries (flat) ---- #}
+{% for nvo in nvo_list %}
+vxlan evpn nvo {{ nvo.get("name", "") }} source-vtep {{ nvo.get("source_vtep", "") }}
+{% endfor %}
+
+{% if not (tunnels or tunnel_maps or nvo_list) %}
+!
+{% endif %}
+{% endif %}

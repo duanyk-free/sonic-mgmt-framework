@@ -490,4 +490,22 @@ limitations under the License.
         help="Hexadecimal Type"
 	/>
     <!--=======================================================-->
-</CLISH_MODULE>
+    <!-- VxLAN VNI range: 1..16777215 -->
+    <!--=======================================================-->
+    <PTYPE
+        name="RANGE_1_16777215"
+        method="unsignedInteger"
+        pattern="1..16777215"
+        help="VNI range 1..16777215"
+        />
+    <!--=======================================================-->
+    <!-- VxLAN TTL mode -->
+    <!--=======================================================-->
+    <PTYPE
+        name="VXLAN_TTL_MODE"
+        method="select"
+        pattern="uniform(uniform) pipe(pipe)"
+        help="TTL mode (uniform or pipe)"
+        />
+    <!--=======================================================-->
+	</CLISH_MODULE>

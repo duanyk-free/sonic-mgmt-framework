@@ -1,0 +1,293 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Copyright 2019 Dell, Inc.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-->
+
+<CLISH_MODULE
+    xmlns="http://www.dellemc.com/sonic/XMLSchema"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:xi="http://www.w3.org/2001/XInclude"
+    xsi:schemaLocation="http://www.dellemc.com/sonic/XMLSchema
+                        http://www.dellemc.com/sonic/XMLSchema/clish.xsd"
+    >
+<!--=========================================================================-->
+<VIEW name="enable-view">
+<!-- show running-config vxlan -->
+    <COMMAND
+        name="show running-config vxlan"
+        help="Show VXLAN running configuration commands">
+        <ACTION>
+            python3 $SONIC_CLI_ROOT/sonic-cli-vxlan.py show_running_vxlan running_vxlan.j2
+        </ACTION>
+    </COMMAND>
+
+<!-- show vxlan tunnel -->
+    <COMMAND
+        name="show vxlan"
+        help="Show VXLAN information">
+    </COMMAND>
+    <COMMAND
+        name="show vxlan tunnel"
+        help="Show VXLAN tunnel information">
+        <ACTION>
+            python3 $SONIC_CLI_ROOT/sonic-cli-vxlan.py get_sonic_vxlan_sonic_vxlan_vxlan_tunnel show_vxlan_tunnel.j2
+        </ACTION>
+    </COMMAND>
+
+<!-- show vxlan tunnel-map -->
+    <COMMAND
+        name="show vxlan tunnel-map"
+        help="Show VXLAN tunnel VLAN-to-VNI mappings">
+        <ACTION>
+            python3 $SONIC_CLI_ROOT/sonic-cli-vxlan.py get_sonic_vxlan_sonic_vxlan_vxlan_tunnel_map show_vxlan_tunnel_map.j2
+        </ACTION>
+    </COMMAND>
+
+<!-- show vxlan evpn nvo -->
+    <COMMAND
+        name="show vxlan evpn"
+        help="Show VXLAN EVPN information">
+    </COMMAND>
+    <COMMAND
+        name="show vxlan evpn nvo"
+        help="Show VXLAN EVPN NVO information">
+        <ACTION>
+            python3 $SONIC_CLI_ROOT/sonic-cli-vxlan.py get_sonic_vxlan_sonic_vxlan_vxlan_evpn_nvo show_vxlan_evpn_nvo.j2
+        </ACTION>
+    </COMMAND>
+</VIEW>
+
+<!--=========================================================================-->
+<VIEW name="configure-view">
+
+<!-- vxlan tunnel <name> - create tunnel and enter sub-mode -->
+    <COMMAND
+        name="vxlan tunnel"
+        help="Configure VXLAN tunnel"
+        view="configure-vxlan-tunnel-view"
+        viewid="tunnel=${tunnel-name}"
+        >
+        <PARAM
+            name="tunnel-name"
+            help="VXLAN tunnel name"
+            ptype="STRING_63"
+            >
+        </PARAM>
+        <ACTION>
+            python3 $SONIC_CLI_ROOT/sonic-cli-vxlan.py patch_list_sonic_vxlan_sonic_vxlan_vxlan_tunnel_vxlan_tunnel_list ${tunnel-name}
+        </ACTION>
+    </COMMAND>
+
+<!-- no vxlan tunnel <name> -->
+    <COMMAND
+        name="no vxlan tunnel"
+        help="Remove VXLAN tunnel"
+        >
+        <PARAM
+            name="tunnel-name"
+            help="VXLAN tunnel name"
+            ptype="STRING_63"
+            >
+        </PARAM>
+        <ACTION>
+            python3 $SONIC_CLI_ROOT/sonic-cli-vxlan.py delete_sonic_vxlan_sonic_vxlan_vxlan_tunnel_vxlan_tunnel_list ${tunnel-name}
+        </ACTION>
+    </COMMAND>
+
+<!-- vxlan tunnel-map <name> <mapname> vlan <vlan> vni <vni> -->
+    <COMMAND
+        name="vxlan tunnel-map"
+        help="Configure VXLAN tunnel VLAN-to-VNI mapping"
+        >
+        <PARAM
+            name="map-name"
+            help="VXLAN tunnel name"
+            ptype="STRING_63"
+            >
+        </PARAM>
+        <PARAM
+            name="map-mapname"
+            help="VXLAN tunnel map name"
+            ptype="STRING_63"
+            >
+        </PARAM>
+        <PARAM
+            name="map-vlan"
+            help="VLAN ID (Vlan<1-4094>)"
+            ptype="STRING_63"
+            >
+        </PARAM>
+        <PARAM
+            name="map-vni"
+            help="VXLAN Network Identifier"
+            ptype="RANGE_1_16777215"
+            >
+        </PARAM>
+        <ACTION>
+            python3 $SONIC_CLI_ROOT/sonic-cli-vxlan.py patch_list_sonic_vxlan_sonic_vxlan_vxlan_tunnel_map_vxlan_tunnel_map_list ${map-name} ${map-mapname} ${map-vlan} ${map-vni}
+        </ACTION>
+    </COMMAND>
+
+<!-- no vxlan tunnel-map <name> <mapname> -->
+    <COMMAND
+        name="no vxlan tunnel-map"
+        help="Remove VXLAN tunnel VLAN-to-VNI mapping"
+        >
+        <PARAM
+            name="map-name"
+            help="VXLAN tunnel name"
+            ptype="STRING_63"
+            >
+        </PARAM>
+        <PARAM
+            name="map-mapname"
+            help="VXLAN tunnel map name"
+            ptype="STRING_63"
+            >
+        </PARAM>
+        <ACTION>
+            python3 $SONIC_CLI_ROOT/sonic-cli-vxlan.py delete_sonic_vxlan_sonic_vxlan_vxlan_tunnel_map_vxlan_tunnel_map_list ${map-name} ${map-mapname}
+        </ACTION>
+    </COMMAND>
+
+<!-- vxlan evpn nvo <name> source-vtep <tunnel> -->
+    <COMMAND
+        name="vxlan evpn nvo"
+        help="Configure VXLAN EVPN NVO instance"
+        >
+        <PARAM
+            name="nvo-name"
+            help="EVPN NVO instance name"
+            ptype="STRING_63"
+            >
+        </PARAM>
+        <PARAM
+            name="nvo-source-vtep"
+            help="Source VTEP tunnel name"
+            ptype="STRING_63"
+            >
+        </PARAM>
+        <ACTION>
+            python3 $SONIC_CLI_ROOT/sonic-cli-vxlan.py patch_list_sonic_vxlan_sonic_vxlan_vxlan_evpn_nvo_vxlan_evpn_nvo_list ${nvo-name} ${nvo-source-vtep}
+        </ACTION>
+    </COMMAND>
+
+<!-- no vxlan evpn nvo <name> -->
+    <COMMAND
+        name="no vxlan evpn nvo"
+        help="Remove VXLAN EVPN NVO instance"
+        >
+        <PARAM
+            name="nvo-name"
+            help="EVPN NVO instance name"
+            ptype="STRING_63"
+            >
+        </PARAM>
+        <ACTION>
+            python3 $SONIC_CLI_ROOT/sonic-cli-vxlan.py delete_sonic_vxlan_sonic_vxlan_vxlan_evpn_nvo_vxlan_evpn_nvo_list ${nvo-name}
+        </ACTION>
+    </COMMAND>
+
+</VIEW>
+
+<!--=========================================================================-->
+<!-- VXLAN tunnel sub-configuration mode -->
+<VIEW name="configure-vxlan-tunnel-view"
+    prompt="${SYSTEM_NAME}(conf-vxlan-${tunnel})# "
+    depth="2">
+
+    <!-- Inheritance -->
+    <NAMESPACE ref="configure-view"
+        help="false"
+        completion="false"/>
+
+    <!-- show configuration -->
+    <COMMAND
+        name="show configuration"
+        help="Current configuration">
+        <ACTION builtin="clish_nop"> </ACTION>
+    </COMMAND>
+
+    <COMMAND
+        name="no"
+        help="Negate a command or set its defaults">
+    </COMMAND>
+
+    <!-- source-ip -->
+    <COMMAND
+        name="source-ip"
+        help="Set VXLAN tunnel source IP address">
+        <PARAM
+            name="src-ip"
+            help="Source VTEP IP address"
+            ptype="IPV4V6_ADDR">
+        </PARAM>
+        <ACTION>
+            python3 $SONIC_CLI_ROOT/sonic-cli-vxlan.py patch_sonic_vxlan_sonic_vxlan_vxlan_tunnel_vxlan_tunnel_list_src_ip ${tunnel} ${src-ip}
+        </ACTION>
+    </COMMAND>
+    <COMMAND
+        name="no source-ip"
+        help="Unset VXLAN tunnel source IP address">
+        <ACTION>
+            python3 $SONIC_CLI_ROOT/sonic-cli-vxlan.py delete_sonic_vxlan_sonic_vxlan_vxlan_tunnel_vxlan_tunnel_list_src_ip ${tunnel}
+        </ACTION>
+    </COMMAND>
+
+    <!-- destination-ip -->
+    <COMMAND
+        name="destination-ip"
+        help="Set VXLAN tunnel destination IP address">
+        <PARAM
+            name="dst-ip"
+            help="Destination VTEP IP address"
+            ptype="IPV4V6_ADDR">
+        </PARAM>
+        <ACTION>
+            python3 $SONIC_CLI_ROOT/sonic-cli-vxlan.py patch_sonic_vxlan_sonic_vxlan_vxlan_tunnel_vxlan_tunnel_list_dst_ip ${tunnel} ${dst-ip}
+        </ACTION>
+    </COMMAND>
+    <COMMAND
+        name="no destination-ip"
+        help="Unset VXLAN tunnel destination IP address">
+        <ACTION>
+            python3 $SONIC_CLI_ROOT/sonic-cli-vxlan.py delete_sonic_vxlan_sonic_vxlan_vxlan_tunnel_vxlan_tunnel_list_dst_ip ${tunnel}
+        </ACTION>
+    </COMMAND>
+
+    <!-- ttl-mode -->
+    <COMMAND
+        name="ttl-mode"
+        help="Set VXLAN tunnel decap TTL mode">
+        <PARAM
+            name="ttl-mode-val"
+            help="TTL mode (uniform or pipe)"
+            ptype="VXLAN_TTL_MODE">
+        </PARAM>
+        <ACTION>
+            python3 $SONIC_CLI_ROOT/sonic-cli-vxlan.py patch_sonic_vxlan_sonic_vxlan_vxlan_tunnel_vxlan_tunnel_list_ttl_mode ${tunnel} ${ttl-mode-val}
+        </ACTION>
+    </COMMAND>
+    <COMMAND
+        name="no ttl-mode"
+        help="Unset VXLAN tunnel TTL mode">
+        <ACTION>
+            python3 $SONIC_CLI_ROOT/sonic-cli-vxlan.py delete_sonic_vxlan_sonic_vxlan_vxlan_tunnel_vxlan_tunnel_list_ttl_mode ${tunnel}
+        </ACTION>
+    </COMMAND>
+
+</VIEW>
+
+</CLISH_MODULE>
