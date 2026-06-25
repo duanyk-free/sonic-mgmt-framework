@@ -24,6 +24,7 @@ import collections
 import cli_client as cc
 from rpipe_utils import pipestr
 from scripts.render_cli import show_cli_output
+from sonic_cli_running_config import get_vxlan_running_config_lines
 
 
 def invoke(func, args):
@@ -200,36 +201,11 @@ def show_vxlan_evpn_nvo(args):
 
 
 def show_running_config_vxlan(args):
-    """Show running configuration for VXLAN"""
-    running_config = {'tunnels': [], 'maps': [], 'nvos': []}
-
-    # Get all VXLAN tunnels
-    api_response = invoke('get_sonic_vxlan_sonic_vxlan_VXLAN_TUNNEL', [])
-    if api_response.ok():
-        response = api_response.content
-        if response is not None and len(response) != 0:
-            running_config['tunnels'] = response.get(
-                'sonic-vxlan:VXLAN_TUNNEL', {}).get('VXLAN_TUNNEL_LIST', [])
-
-    # Get all VXLAN tunnel maps
-    api_response = invoke('get_sonic_vxlan_sonic_vxlan_VXLAN_TUNNEL_MAP', [])
-    if api_response.ok():
-        response = api_response.content
-        if response is not None and len(response) != 0:
-            running_config['maps'] = response.get(
-                'sonic-vxlan:VXLAN_TUNNEL_MAP', {}).get('VXLAN_TUNNEL_MAP_LIST', [])
-
-    # Get all EVPN NVOs
-    api_response = invoke('get_sonic_vxlan_sonic_vxlan_VXLAN_EVPN_NVO', [])
-    if api_response.ok():
-        response = api_response.content
-        if response is not None and len(response) != 0:
-            running_config['nvos'] = response.get(
-                'sonic-vxlan:VXLAN_EVPN_NVO', {}).get('VXLAN_EVPN_NVO_LIST', [])
-
-    if (running_config['tunnels'] or running_config['maps'] or
-            running_config['nvos']):
-        show_cli_output(args[0], running_config)
+    """Show running configuration for VXLAN (delegates to shared library)."""
+    lines = get_vxlan_running_config_lines()
+    if lines:
+        show_cli_output(args[0],
+                        {"sections": [{"name": "VXLAN", "lines": lines}]})
     else:
         print("No VXLAN configuration found")
     return

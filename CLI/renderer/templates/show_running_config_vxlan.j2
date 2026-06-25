@@ -1,32 +1,15 @@
 {% if json_output %}
 
-{% set tunnels = json_output.get("tunnels", []) %}
-{% set maps = json_output.get("maps", []) %}
-{% set nvos = json_output.get("nvos", []) %}
+{% set sections = json_output.get("sections", []) %}
 
-{% if tunnels|length > 0 or maps|length > 0 or nvos|length > 0 %}
+{% for section in sections %}
 !
-! VXLAN Configuration
+! {{ section.name }} Configuration
 !
-{% endif %}
-
-{# VXLAN Tunnels #}
-{% for tunnel in tunnels %}
-vxlan tunnel {{ tunnel["tunnel_name"] }} {{ tunnel["src_ip"] }}
+{% for line in section.lines %}
+{{ line }}
 {% endfor %}
-
-{# VXLAN VLAN-VNI Mappings #}
-{% for entry in maps %}
-vxlan map {{ entry["tunnel_name"] }} {{ entry["vlan"] }} {{ entry["vni"] }}
-{% endfor %}
-
-{# VXLAN EVPN NVOs #}
-{% for nvo in nvos %}
-vxlan evpn_nvo {{ nvo["nvo_name"] }} {{ nvo["source_vtep"] }}
-{% endfor %}
-
-{% if tunnels|length > 0 or maps|length > 0 or nvos|length > 0 %}
 !
-{% endif %}
+{% endfor %}
 
 {% endif %}
