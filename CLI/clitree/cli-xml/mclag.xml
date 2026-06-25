@@ -93,10 +93,6 @@
       <ACTION builtin="clish_pyobj">sonic_cli_mclag show_mclag_interface show_mclag_iface.j2 PortChannel${ifid} ${domain_id} </ACTION>
     </COMMAND>
 
-    <!--show running-config mclag -->
-    <COMMAND name="show running-config mclag" help="Show running configuration for MCLAG">
-      <ACTION builtin="clish_pyobj">sonic_cli_mclag show_running_config_mclag show_running_config_mclag.j2</ACTION>
-    </COMMAND>
 
   </VIEW>
 

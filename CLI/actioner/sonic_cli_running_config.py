@@ -214,37 +214,63 @@ FEATURES = [
     ("LLDP",      _get_lldp_running_config_lines),
 ]
 
+# Map CLI feature names → (display_name, handler)
+FEATURE_MAP = {
+    "interface": ("Interface", _get_interface_running_config_lines),
+    "vxlan":     ("VXLAN",     get_vxlan_running_config_lines),
+    "mclag":     ("MCLAG",     get_mclag_running_config_lines),
+    "lldp":      ("LLDP",      _get_lldp_running_config_lines),
+}
+
 
 # ============================================================================
-# Aggregate Handler
+# Running-Configuration Handler
 # ============================================================================
 
-def show_running_config_all(args):
+def show_running_configuration(args):
     """
-    Aggregate handler for 'show running-config'.
+    Handler for 'show running-configuration'.
 
-    Iterates all registered features in order. For each feature with
-    config data, adds a named section. Renders via the master template.
+    With no feature argument: aggregates all registered features.
+    With a feature argument (e.g. 'vxlan'): shows only that feature.
     """
-    sections = []
-    for name, handler in FEATURES:
+    template = args[0]
+    feature_name = args[1] if len(args) > 1 else ""
+
+    if feature_name:
+        # Show single feature
+        if feature_name not in FEATURE_MAP:
+            print("%Error: unknown feature '{}'".format(feature_name))
+            return
+        display_name, handler = FEATURE_MAP[feature_name]
         try:
             lines = handler()
-            if lines:
-                sections.append({"name": name, "lines": lines})
         except Exception:
-            # Silently skip features whose REST API is not available
-            pass
-
-    if sections:
-        show_cli_output(args[0], {"sections": sections})
+            lines = []
+        if lines:
+            show_cli_output(template,
+                            {"sections": [{"name": display_name, "lines": lines}]})
+        else:
+            print("No {} configuration found".format(display_name))
     else:
-        print("No running configuration exists")
+        # Aggregate all features
+        sections = []
+        for name, handler in FEATURES:
+            try:
+                lines = handler()
+                if lines:
+                    sections.append({"name": name, "lines": lines})
+            except Exception:
+                pass
+        if sections:
+            show_cli_output(template, {"sections": sections})
+        else:
+            print("No running configuration exists")
 
 
 def run(func, args):
-    if func == 'show_running_config_all':
-        show_running_config_all(args)
+    if func == 'show_running_configuration':
+        show_running_configuration(args)
         return
     else:
         print("%Error: not implemented")

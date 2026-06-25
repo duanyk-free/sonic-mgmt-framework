@@ -47,10 +47,6 @@ limitations under the License.
             <ACTION builtin="clish_pyobj">sonic_cli_vxlan show_vxlan_evpn_nvo show_vxlan_evpn_nvo.j2</ACTION>
         </COMMAND>
 
-        <!-- show running-config vxlan -->
-        <COMMAND name="show running-config vxlan" help="Show running configuration for VXLAN">
-            <ACTION builtin="clish_pyobj">sonic_cli_vxlan show_running_config_vxlan show_running_config_vxlan.j2</ACTION>
-        </COMMAND>
 
     </VIEW>
 

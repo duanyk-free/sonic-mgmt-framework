@@ -48,11 +48,6 @@ limitations under the License.
     </ACTION>
    </COMMAND>
 
-    <!-- show running-config lldp -->
-    <COMMAND name="show running-config lldp" help="Show running configuration for LLDP">
-        <ACTION>python3 $SONIC_CLI_ROOT/sonic-cli-lldp.py show_running_config_lldp show_running_config_lldp.j2</ACTION>
-    </COMMAND>
-
 </VIEW>
 </CLISH_MODULE>
 
