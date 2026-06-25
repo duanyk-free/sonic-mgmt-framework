@@ -53,6 +53,17 @@ class Handlers:
         oneif_path = Path("/restconf/data/openconfig-lldp:lldp/interfaces/interface={name}", name=ifname)
         return show_lldp_interface(oneif_path, template)
 
+    @staticmethod
+    def show_running_config_lldp(template, *args):
+        from sonic_cli_running_config import _get_lldp_running_config_lines
+        lines = _get_lldp_running_config_lines()
+        if lines:
+            show_cli_output(template,
+                            {"sections": [{"name": "LLDP", "lines": lines}]})
+        else:
+            print("No LLDP configuration found")
+        return 0
+
 
 def run(func, args):
     return getattr(Handlers, func)(*args)

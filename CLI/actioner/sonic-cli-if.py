@@ -108,6 +108,17 @@ class Handlers:
             show_cli_output(template, resp.content)
         return 0
 
+    @staticmethod
+    def show_running_config_interface(template, *args):
+        from sonic_cli_running_config import _get_interface_running_config_lines
+        lines = _get_interface_running_config_lines()
+        if lines:
+            show_cli_output(template,
+                            {"sections": [{"name": "Interface", "lines": lines}]})
+        else:
+            print("No Interface configuration found")
+        return 0
+
 
 def run(func, args):
     return getattr(Handlers, func)(*args)

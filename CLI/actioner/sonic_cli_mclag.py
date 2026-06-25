@@ -26,6 +26,7 @@ import re
 import cli_client as cc
 from rpipe_utils import pipestr
 from scripts.render_cli import show_cli_output
+from sonic_cli_running_config import get_mclag_running_config_lines
 
 def invoke(func, args):
     body = None
@@ -412,6 +413,17 @@ def mclag_show_mclag_brief(args):
     return
 
 
+def show_running_config_mclag(args):
+    """Show running configuration for MCLAG (delegates to shared library)."""
+    lines = get_mclag_running_config_lines()
+    if lines:
+        show_cli_output(args[0],
+                        {"sections": [{"name": "MCLAG", "lines": lines}]})
+    else:
+        print("No MCLAG configuration found")
+    return
+
+
 def run(func, args):
 
     #show commands
@@ -422,6 +434,9 @@ def run(func, args):
             return
         if func == 'show_mclag_interface':
             mclag_show_mclag_interface(args)
+            return
+        if func == 'show_running_config_mclag':
+            show_running_config_mclag(args)
             return
 
     except Exception as e:

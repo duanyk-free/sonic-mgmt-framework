@@ -24,6 +24,12 @@ limitations under the License.
     >
     <VIEW name="enable-view">
 	<!--show interface Ethernet <id> -->
+
+    <!-- show running-config interface -->
+    <COMMAND name="show running-config interface" help="Show running configuration for interfaces">
+        <ACTION>python3 $SONIC_CLI_ROOT/sonic-cli-if.py show_running_config_interface show_running_config_interface.j2</ACTION>
+    </COMMAND>
+
     <COMMAND
          name="show interface"
          help="Show Interface info"

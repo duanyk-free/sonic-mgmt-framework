@@ -1,0 +1,15 @@
+{% if json_output %}
+
+{% set sections = json_output.get("sections", []) %}
+
+{% for section in sections %}
+!
+! {{ section.name }} Configuration
+!
+{% for line in section.lines %}
+{{ line }}
+{% endfor %}
+!
+{% endfor %}
+
+{% endif %}
