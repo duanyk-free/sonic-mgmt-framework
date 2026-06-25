@@ -1,0 +1,21 @@
+{% if json_output %}
+
+{% set map_list = json_output["VXLAN_TUNNEL_MAP_LIST"] %}
+
+{{ ' ' }}
+
+{% if map_list|length > 0 %}
+{{'-' * 70}}
+{{'Tunnel Name'.ljust(20)}} {{'VLAN'.ljust(12)}} {{'VNI'.ljust(15)}}
+{{'-' * 70}}
+{% for entry in map_list %}
+{{entry["tunnel_name"].ljust(20)}} {{(entry["vlan"]|string).ljust(12)}} {{(entry["vni"]|string).ljust(15)}}
+{% endfor %}
+{{'-' * 70}}
+{{ ' ' }}
+Total VLAN-VNI Mappings: {{ map_list|length }}
+{% else %}
+No VXLAN VLAN-VNI mappings configured
+{% endif %}
+
+{% endif %}

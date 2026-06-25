@@ -1,0 +1,21 @@
+{% if json_output %}
+
+{% set nvo_list = json_output["VXLAN_EVPN_NVO_LIST"] %}
+
+{{ ' ' }}
+
+{% if nvo_list|length > 0 %}
+{{'-' * 60}}
+{{'NVO Name'.ljust(24)}} {{'Source VTEP'.ljust(24)}}
+{{'-' * 60}}
+{% for nvo in nvo_list %}
+{{nvo["nvo_name"].ljust(24)}} {{nvo["source_vtep"].ljust(24)}}
+{% endfor %}
+{{'-' * 60}}
+{{ ' ' }}
+Total EVPN NVOs: {{ nvo_list|length }}
+{% else %}
+No VXLAN EVPN NVOs configured
+{% endif %}
+
+{% endif %}

@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Copyright 2024 Broadcom. The term Broadcom refers to Broadcom Inc. and/or
+its subsidiaries.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-->
+
+<CLISH_MODULE
+    xmlns="http://www.dellemc.com/sonic/XMLSchema"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:xi="http://www.w3.org/2001/XInclude"
+    xsi:schemaLocation="http://www.dellemc.com/sonic/XMLSchema
+    http://www.dellemc.com/sonic/XMLSchema/clish.xsd"
+    >
+
+    <!--===============================================================-->
+    <!-- Show Commands in enable-view -->
+    <!--===============================================================-->
+    <VIEW name="enable-view">
+
+        <!-- show vxlan tunnel -->
+        <COMMAND name="show vxlan" help="Show VXLAN information">
+        </COMMAND>
+
+        <COMMAND name="show vxlan tunnel" help="Show VXLAN tunnel information">
+            <ACTION builtin="clish_pyobj">sonic_cli_vxlan show_vxlan_tunnel show_vxlan_tunnel.j2</ACTION>
+        </COMMAND>
+
+        <!-- show vxlan vlanvni map -->
+        <COMMAND name="show vxlan vlanvni map" help="Show VXLAN VLAN-VNI mapping information">
+            <ACTION builtin="clish_pyobj">sonic_cli_vxlan show_vxlan_vlanvni_map show_vxlan_vlanvni.j2</ACTION>
+        </COMMAND>
+
+        <!-- show vxlan evpn_nvo -->
+        <COMMAND name="show vxlan evpn_nvo" help="Show VXLAN EVPN NVO information">
+            <ACTION builtin="clish_pyobj">sonic_cli_vxlan show_vxlan_evpn_nvo show_vxlan_evpn_nvo.j2</ACTION>
+        </COMMAND>
+
+    </VIEW>
+
+    <!--===============================================================-->
+    <!-- Configure Commands in configure-view -->
+    <!--===============================================================-->
+    <VIEW name="configure-view">
+
+        <!-- vxlan tunnel <name> <src_ip> -->
+        <COMMAND name="vxlan" help="VXLAN configuration">
+        </COMMAND>
+
+        <COMMAND name="vxlan tunnel" help="Configure VXLAN tunnel">
+            <PARAM
+                name="tunnel-name"
+                help="VXLAN tunnel name"
+                ptype="STRING_32"
+                >
+                <PARAM
+                    name="src-ip"
+                    help="Source IP address for the VXLAN tunnel (VTEP)"
+                    ptype="IP_ADDR"
+                    >
+                </PARAM>
+            </PARAM>
+            <ACTION builtin="clish_pyobj">sonic_cli_vxlan patch_sonic_vxlan_sonic_vxlan_VXLAN_TUNNEL_VXLAN_TUNNEL_LIST ${tunnel-name} ${src-ip}</ACTION>
+        </COMMAND>
+
+        <!-- no vxlan tunnel <name> -->
+        <COMMAND name="no vxlan" help="VXLAN configuration">
+        </COMMAND>
+
+        <COMMAND name="no vxlan tunnel" help="Remove VXLAN tunnel">
+            <PARAM
+                name="tunnel-name"
+                help="VXLAN tunnel name"
+                ptype="STRING_32"
+                >
+            </PARAM>
+            <ACTION builtin="clish_pyobj">sonic_cli_vxlan delete_sonic_vxlan_sonic_vxlan_VXLAN_TUNNEL_VXLAN_TUNNEL_LIST ${tunnel-name}</ACTION>
+        </COMMAND>
+
+        <!-- vxlan map <tunnel> <vlan> <vni> -->
+        <COMMAND name="vxlan map" help="Configure VXLAN VLAN-VNI mapping">
+            <PARAM
+                name="tunnel-name"
+                help="VXLAN tunnel name"
+                ptype="STRING_32"
+                >
+                <PARAM
+                    name="vlan"
+                    help="VLAN ID"
+                    ptype="VLAN_ID"
+                    >
+                    <PARAM
+                        name="vni"
+                        help="VXLAN Network Identifier (VNI)"
+                        ptype="RANGE_1_16777215"
+                        >
+                    </PARAM>
+                </PARAM>
+            </PARAM>
+            <ACTION builtin="clish_pyobj">sonic_cli_vxlan patch_sonic_vxlan_sonic_vxlan_VXLAN_TUNNEL_MAP_VXLAN_TUNNEL_MAP_LIST ${tunnel-name} ${vlan} ${vni}</ACTION>
+        </COMMAND>
+
+        <!-- no vxlan map <tunnel> <vlan> -->
+        <COMMAND name="no vxlan map" help="Remove VXLAN VLAN-VNI mapping">
+            <PARAM
+                name="tunnel-name"
+                help="VXLAN tunnel name"
+                ptype="STRING_32"
+                >
+                <PARAM
+                    name="vlan"
+                    help="VLAN ID"
+                    ptype="VLAN_ID"
+                    >
+                </PARAM>
+            </PARAM>
+            <ACTION builtin="clish_pyobj">sonic_cli_vxlan delete_sonic_vxlan_sonic_vxlan_VXLAN_TUNNEL_MAP_VXLAN_TUNNEL_MAP_LIST ${tunnel-name} ${vlan}</ACTION>
+        </COMMAND>
+
+        <!-- vxlan evpn_nvo <nvo_name> <source_vtep> -->
+        <COMMAND name="vxlan evpn_nvo" help="Configure VXLAN EVPN NVO">
+            <PARAM
+                name="nvo-name"
+                help="EVPN NVO name"
+                ptype="STRING_32"
+                >
+                <PARAM
+                    name="source-vtep"
+                    help="Source VTEP tunnel name"
+                    ptype="STRING_32"
+                    >
+                </PARAM>
+            </PARAM>
+            <ACTION builtin="clish_pyobj">sonic_cli_vxlan patch_sonic_vxlan_sonic_vxlan_VXLAN_EVPN_NVO_VXLAN_EVPN_NVO_LIST ${nvo-name} ${source-vtep}</ACTION>
+        </COMMAND>
+
+        <!-- no vxlan evpn_nvo <nvo_name> -->
+        <COMMAND name="no vxlan evpn_nvo" help="Remove VXLAN EVPN NVO">
+            <PARAM
+                name="nvo-name"
+                help="EVPN NVO name"
+                ptype="STRING_32"
+                >
+            </PARAM>
+            <ACTION builtin="clish_pyobj">sonic_cli_vxlan delete_sonic_vxlan_sonic_vxlan_VXLAN_EVPN_NVO_VXLAN_EVPN_NVO_LIST ${nvo-name}</ACTION>
+        </COMMAND>
+
+    </VIEW>
+
+</CLISH_MODULE>
